@@ -8,8 +8,10 @@ import { FaGithub } from "react-icons/fa";
 interface Project {
   id: number;
   title: string;
+  subtitle?: string;
+  category?: string;
   description: string;
-  github: string;
+  github?: string;
   image: string;
   link: string;
   tech: {
@@ -96,7 +98,7 @@ function ProjectShowcase({ project }: { project: Project }) {
         <Button 
           onClick={(e) => {
             e.stopPropagation();
-            window.open(project.github, '_blank');
+            window.open(project.github || project.link, '_blank');
           }} 
           className="w-full bg-secondary hover:bg-accent cursor-pointer border-2 border-border text-foreground dark:text-black font-semibold"
         >

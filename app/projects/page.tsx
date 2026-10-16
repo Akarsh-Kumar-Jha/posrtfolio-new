@@ -1,36 +1,42 @@
-import ProjectsPage from '@/components/ProjectsPage'
+import ProjectsPage from '@/components/ProjectsPage';
 import { Metadata } from 'next';
-import React from 'react'
-
-
+import React from 'react';
 
 export const metadata: Metadata = {
-  title: 'Projects | Akarsh Kumar Jha',
+  title: 'Projects',
   description:
-    'Explore my full-stack projects including RepoLens, BugWala, Codox, Satvik AI, Tasko, and CartPlus built using React, Next.js, LangChain, Supabase, and AI.',
+    'Explore featured projects by Akarsh Jha including Codox, Satvik AI, StratiX, SignalAI, RepoLens, BugWala, Tasko, and CartPlus built with React, Next.js, LangChain, LangGraph, Node.js, and Supabase.',
   keywords: [
+    'Akarsh Jha Projects',
     'Full Stack Projects',
-    'React Projects',
-    'Next.js Portfolio',
-    'RepoLens',
-    'BugWala',
+    'AI Engineer Projects',
     'Codox',
     'Satvik AI',
+    'StratiX',
+    'SignalAI',
+    'RepoLens',
+    'BugWala',
     'Tasko',
     'CartPlus',
+    'LangChain Projects',
+    'LangGraph',
+    'React Portfolio',
   ],
+  alternates: {
+    canonical: '/projects',
+  },
   openGraph: {
-    title: 'Projects | Akarsh Kumar Jha',
+    title: 'Projects | Akarsh Jha',
     description:
-      'A showcase of real-world full-stack applications with codebase analysis, resume review, real-time collaboration, AI, and modern UI.',
-    url: 'https://your-portfolio-domain.com/projects',
-    siteName: 'Akarsh Jha',
+      'A showcase of real-world AI applications, multi-agent systems, real-time collaboration platforms, and full-stack software by Akarsh Jha.',
+    url: 'https://www.akarshjha.dev/projects',
+    siteName: 'Akarsh Jha Portfolio',
     images: [
       {
         url: 'https://res.cloudinary.com/dlnzbkyit/image/upload/v1787217548/repoLens_showcase_kyqjzk.png',
         width: 1200,
         height: 630,
-        alt: 'RepoLens Project Preview',
+        alt: 'Akarsh Jha Projects Showcase',
       },
     ],
     locale: 'en_US',
@@ -38,12 +44,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Projects | Akarsh Kumar Jha',
+    title: 'Projects | Akarsh Jha',
     description:
-      'Check out my projects built with LangGraph, LangChain, React, Node.js, Supabase, Express, and AI.',
+      'Explore real-world software built with LangGraph, LangChain, React, Next.js, Node.js, Supabase, and AI.',
     images: [
       'https://res.cloudinary.com/dlnzbkyit/image/upload/v1787217548/repoLens_showcase_kyqjzk.png',
     ],
+    creator: '@AkarshJha_',
+    site: '@AkarshJha_',
   },
 };
 
@@ -52,7 +60,7 @@ function page() {
     <div className='w-full'>
       <ProjectsPage />
     </div>
-  )
+  );
 }
 
-export default page
+export default page;

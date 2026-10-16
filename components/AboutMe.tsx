@@ -2,6 +2,7 @@
 import React, { useRef } from 'react'
 import { motion } from 'framer-motion';
 import { SiCplusplus, SiExpress, SiFramer, SiGit, SiJavascript, SiLangchain, SiMongodb, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
+import { TbHierarchy3 } from 'react-icons/tb';
 
 function AboutMe() {
     const constraintsRef = useRef<HTMLDivElement>(null);
@@ -9,9 +10,9 @@ function AboutMe() {
         <section id='about' className='min-h-screen xl:min-h-fit w-full flex flex-col justify-center items-center gap-y-10 xl:gap-y-6 py-5 xl:py-8'>
             <h2 className='text-2xl md:text-3xl text-foreground text-left self-start border-b-2 border-border'><span className='text-foreground/60'>About</span> MySelf</h2>
             
-            <div className='flex flex-col-reverse md:flex-row justify-between items-center gap-8 md:gap-x-5'>
-                <div className='font-sans w-full md:w-[70%] text-base md:text-lg font-semibold tracking-wide leading-snug text-left'>
-                    I am a final-year B.Tech Computer Science (AI) student with a strong interest in full-stack development. I have experience building web applications using React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Python, and LangChain. I also have a solid foundation in C++ and Data Structures, and I’m eager to keep learning and contribute to impactful real-world projects.
+            <div className='flex flex-col-reverse md:flex-row justify-between items-center gap-8 md:gap-x-6'>
+                <div className='font-sans w-full md:w-[70%] text-base sm:text-base md:text-lg font-semibold tracking-wide leading-relaxed text-left text-foreground'>
+                    I&apos;m currently working as an AI Engineer Trainee, building AI-powered applications and scalable software solutions. I specialize in full-stack development with React, Next.js, Node.js, and databases, along with AI technologies like LangChain and LangGraph. I enjoy solving real-world problems and turning ideas into impactful products.
                 </div>
                 <motion.div 
                     whileHover={{ scale: 1.05, transition: { duration: 0.3 } }} 
@@ -37,6 +38,7 @@ function AboutMe() {
                         { name: "Express", icon: SiExpress, color: "#ffffff", link: "https://expressjs.com/" },
                         { name: "Python", icon: SiPython, color: "#3776AB", link: "https://www.python.org/" },
                         { name: "LangChain", icon: SiLangchain, color: "#000000", link: "https://python.langchain.com/" },
+                        { name: "LangGraph", icon: TbHierarchy3, color: "#FF5722", link: "https://langchain-ai.github.io/langgraph/" },
                         { name: "PostgreSQL", icon: SiPostgresql, color: "#336791", link: "https://www.postgresql.org/" },
                         { name: "C++", icon: SiCplusplus, color: "#00599C", link: "https://www.cplusplus.com/" },
                         { name: "Git", icon: SiGit, color: "#F05032", link: "https://git-scm.com/" },
