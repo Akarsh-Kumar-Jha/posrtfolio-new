@@ -3,6 +3,7 @@
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant desktop (@media (min-width: 1600px) and (min-height: 780px));
 
 
 

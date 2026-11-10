@@ -40,15 +40,15 @@ export const metadata: Metadata = {
 
 function ContactPage() {
   return (
-    <div className='w-full font-mono flex flex-col justify-evenly items-center gap-y-5'>
-      <div className='flex flex-col justify-between items-center gap-y-3 border-b-2 border-border py-5 w-full'>
-        <h2 className='mt-5 text-foreground text-4xl font-semibold'>Contact</h2>
-        <p className='text-xl text-foreground/70'>
+    <div className='w-full font-mono flex flex-col justify-start items-center gap-y-4 desktop:gap-y-6 py-4 desktop:py-8'>
+      <div className='flex flex-col justify-between items-center gap-y-2 desktop:gap-y-3 border-b-2 border-border py-3 desktop:py-5 w-full'>
+        <h2 className='mt-2 desktop:mt-4 text-foreground text-2xl sm:text-3xl md:text-3xl desktop:text-5xl font-semibold'>Contact</h2>
+        <p className='text-sm sm:text-base md:text-base desktop:text-xl text-foreground/70 text-center'>
           Reach out anytime — I&apos;ll get back to you soon.
         </p>
       </div>
-      <div className='mt-5 w-full flex flex-col justify-evenly items-center gap-y-5'>
-        <div className='w-full flex flex-col justify-evenly items-center gap-y-5'>
+      <div className='mt-2 desktop:mt-5 w-full flex flex-col justify-center items-center'>
+        <div className='w-full flex flex-col justify-center items-center'>
           <ContactForm />
         </div>
       </div>

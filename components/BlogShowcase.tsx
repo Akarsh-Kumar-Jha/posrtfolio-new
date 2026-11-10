@@ -37,18 +37,18 @@ function BlogShowcase({ blog }: { blog: Blog }) {
       <motion.div
         whileHover={{ y: -6 }}
         transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-        className="relative cursor-pointer h-[500px] md:h-[530px] lg:h-[550px] xl:h-[570px] w-full sm:w-80 md:w-full rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-all font-sans"
+        className="relative cursor-pointer h-[410px] md:h-[440px] desktop:h-[530px] w-full sm:w-80 md:w-full rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-all font-sans"
       >
         {/* Pinned Badge */}
         {blog.pinned && (
-          <span className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border-2 border-border bg-secondary text-black px-2.5 py-0.5 text-xs lg:text-sm font-bold shadow-md z-10">
-            <IconPinned size={14} />
+          <span className="absolute top-2.5 right-2.5 desktop:top-3 desktop:right-3 flex items-center gap-1.5 rounded-full border-2 border-border bg-secondary text-black px-2 py-0.5 desktop:px-2.5 text-[11px] desktop:text-sm font-bold shadow-md z-10">
+            <IconPinned size={12} className="desktop:size-3.5" />
             Pinned
           </span>
         )}
 
         {/* Cover Image */}
-        <div className="h-48 md:h-48 lg:h-52 shrink-0 w-full overflow-hidden border-b-2 border-border relative bg-muted">
+        <div className="h-36 md:h-44 desktop:h-48 shrink-0 w-full overflow-hidden border-b-2 border-border relative bg-muted">
           <motion.img
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.4 }}
@@ -59,12 +59,12 @@ function BlogShowcase({ blog }: { blog: Blog }) {
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 w-full p-4 md:p-5 lg:p-6 flex flex-col justify-between overflow-hidden">
+        <div className="flex-1 w-full p-3.5 md:p-4 desktop:p-6 flex flex-col justify-between overflow-hidden">
           <div>
             {/* Meta row: Date and Reading Time */}
-            <div className="flex items-center gap-2 text-xs md:text-sm text-foreground/60 mb-2 font-mono">
+            <div className="flex items-center gap-2 text-[11px] md:text-xs desktop:text-sm text-foreground/60 mb-1 desktop:mb-2 font-mono">
               <span className="flex items-center gap-1">
-                <BiCalendar className="text-sm md:text-base" />
+                <BiCalendar className="text-xs md:text-sm desktop:text-base" />
                 {createdAtDate}
               </span>
               <span>•</span>
@@ -72,24 +72,24 @@ function BlogShowcase({ blog }: { blog: Blog }) {
             </div>
 
             {/* Title */}
-            <h2 className="text-lg sm:text-xl md:text-xl lg:text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug font-sans">
+            <h2 className="text-sm sm:text-base md:text-base desktop:text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug font-sans">
               {blog.title}
             </h2>
 
             {/* Description */}
-            <p className="text-xs sm:text-sm md:text-sm lg:text-base text-foreground/70 mt-2 leading-relaxed line-clamp-3 font-sans">
+            <p className="text-xs md:text-sm desktop:text-base text-foreground/70 mt-1 md:mt-1.5 desktop:mt-2 leading-relaxed line-clamp-2 desktop:line-clamp-3 font-sans">
               {blog.description}
             </p>
           </div>
 
           {/* Bottom Area: Tags and Read Article CTA */}
-          <div className="mt-auto pt-3 flex flex-col gap-y-3">
+          <div className="mt-auto pt-2 desktop:pt-3 flex flex-col gap-y-2 desktop:gap-y-3">
             {/* Tags */}
-            <div className="flex flex-row flex-wrap gap-1.5 justify-start items-center max-h-14 overflow-hidden">
+            <div className="flex flex-row flex-wrap gap-1 desktop:gap-1.5 justify-start items-center max-h-12 overflow-hidden">
               {blog.tags?.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[11px] md:text-xs font-medium text-foreground/80 bg-muted/80 border border-border/50 rounded-md px-2 py-0.5 font-mono group-hover:border-border transition-colors"
+                  className="text-[10px] md:text-[11px] desktop:text-xs font-medium text-foreground/80 bg-muted/80 border border-border/50 rounded-md px-1.5 py-0.5 desktop:px-2.5 desktop:py-1 font-mono group-hover:border-border transition-colors"
                 >
                   #{tag}
                 </span>
@@ -97,9 +97,9 @@ function BlogShowcase({ blog }: { blog: Blog }) {
             </div>
 
             {/* Read Article CTA Button */}
-            <div className="w-full py-2 md:py-2.5 lg:py-3 px-3 bg-secondary hover:bg-accent border-2 border-border text-foreground dark:text-black font-semibold text-xs sm:text-sm md:text-base rounded-lg flex items-center justify-center gap-2 group-hover:bg-primary transition-colors">
+            <div className="w-full py-1.5 md:py-2 desktop:py-2.5 px-3 bg-secondary hover:bg-accent border-2 border-border text-foreground dark:text-black font-semibold text-xs md:text-sm desktop:text-base rounded-lg desktop:rounded-xl flex items-center justify-center gap-2 group-hover:bg-primary transition-colors">
               <span>Read Article</span>
-              <HiArrowRight className="text-sm md:text-base transition-transform group-hover:translate-x-1" />
+              <HiArrowRight className="text-xs md:text-sm desktop:text-base transition-transform group-hover:translate-x-1" />
             </div>
           </div>
         </div>

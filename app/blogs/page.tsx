@@ -82,11 +82,11 @@ async function BlogsPage() {
     .returns<Blog[]>();
 
   return (
-    <div className='min-h-[75vh] w-full flex flex-col justify-start items-center gap-y-10 font-sans py-10'>
-      <h2 className='text-2xl md:text-3xl text-foreground border-b-2 border-border font-semibold'>
+    <div className='min-h-[75vh] w-full flex flex-col justify-start items-center gap-y-6 md:gap-y-6 desktop:gap-y-8 font-sans py-8 desktop:py-14'>
+      <h2 className='text-2xl sm:text-3xl md:text-3xl desktop:text-4xl text-foreground border-b-2 border-border font-semibold pb-1 desktop:pb-2'>
         Blogs
       </h2>
-      <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-10 md:gap-y-10 justify-items-center'>
+      <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 desktop:gap-8 justify-items-stretch items-stretch'>
         {pinned &&
           pinned?.length > 0 &&
           pinned.map((blog) => <BlogShowcase key={blog.id} blog={blog} />)}

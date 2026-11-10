@@ -7,14 +7,14 @@ import React, { Suspense } from 'react'
 
 async function HomePage() {
   return (
-   <div className='w-full flex flex-col gap-y-16 md:gap-y-0'>
+   <div className='w-full flex flex-col gap-y-12 md:gap-y-0'>
      <LandingPage />
      <FeaturedProjects />
      <AboutMe />
      <Suspense fallback={<div>Loading...</div>}>
        <FeaturedBlogs />
      </Suspense>
-     <div className="w-full py-10 md:py-16">
+     <div className="w-full py-8 md:py-12">
        <Suspense fallback={<div>Loading...</div>}>
          <RandomQuote />
        </Suspense>

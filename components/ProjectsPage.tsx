@@ -176,11 +176,11 @@ function ProjectsPage() {
   ];
 
   return (
-    <div className='min-h-[75vh] w-full flex flex-col justify-start items-center gap-y-5 py-10'>
-      <h2 className='text-center text-3xl md:text-4xl font-semibold text-foreground border-b-2 border-border'>
+    <div className='min-h-[75vh] w-full flex flex-col justify-start items-center gap-y-5 desktop:gap-y-8 py-8 desktop:py-14'>
+      <h2 className='text-center text-2xl sm:text-3xl md:text-4xl desktop:text-5xl font-semibold text-foreground border-b-2 border-border pb-1 desktop:pb-2'>
         Projects
       </h2>
-      <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-7 md:gap-y-10 mt-7 mb-5 justify-items-center'>
+      <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 desktop:gap-8 mt-5 desktop:mt-8 mb-5 justify-items-stretch items-stretch'>
         {Projects.map((project: Project) => (
           <ProjectShowcase key={project.id} project={project} />
         ))}
