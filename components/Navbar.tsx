@@ -11,18 +11,18 @@ function Navbar() {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             transition={{ duration: 1, delay: 0.5 }} 
-            className="h-auto min-h-[10vh] md:h-[12vh] w-full sticky top-0 z-50 flex flex-row items-center justify-between py-4 px-1 md:p-3 border-b-2 border-border backdrop-blur-lg"
+            className="h-auto min-h-[10vh] md:min-h-0 md:h-18 lg:h-16 w-full sticky top-0 z-50 flex flex-row items-center justify-between py-4 px-1 md:py-2.5 md:px-3 border-b-2 border-border backdrop-blur-lg"
         >
             <motion.div
                 style={{ scaleX: scrollYProgress } as MotionStyle}
-                className="absolute top-full left-0 h-0.75 w-full origin-left bg-primary transition-transform duration-500 ease-in-out rounded-3xl"
+                className="absolute top-full left-0 h-0.75 w-full origin-left bg-linear-to-r from-[#FF6B78] to-[#FFFF00] transition-transform duration-300 ease-out rounded-3xl z-50"
             />
             <div className="flex flex-row justify-center items-center gap-x-3 md:gap-x-5">
                 <Link href={'/'}>
                     <motion.img 
                         whileHover={{ scale: 0.9 }} 
                         transition={{ duration: 0.3 }} 
-                        className="size-12 md:size-16 cursor-pointer" 
+                        className="size-12 md:size-12 cursor-pointer" 
                         src="https://res.cloudinary.com/dlnzbkyit/image/upload/v1766583987/wmremove-transformed_1_a7cxbk.png" 
                         alt="Logo"
                     />

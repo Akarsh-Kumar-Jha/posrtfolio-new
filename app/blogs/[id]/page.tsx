@@ -1,9 +1,12 @@
 export const dynamic = "force-dynamic";
 
 import BlogAudioSummary from "@/components/blog/BlogAudioSummary";
+import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
+import TableOfContents from "@/components/blog/TableOfContents";
 import ScrollToUp from "@/components/ScrollToUp";
 import SectionShowcase from "@/components/SectionShowcase";
 import { Button } from "@/components/ui/button";
+import { generateToc } from "@/lib/toc";
 import { createClient } from "@/utils/supabase/server";
 import { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
@@ -178,6 +181,9 @@ async function Blog({ params }: { params: Promise<{ id: string }> }) {
     keywords: BlogDetails.tags?.join(", "),
   };
 
+  // Generate Table of Contents items dynamically from actual sections
+  const tocItems = data ? generateToc(data) : [];
+
   return (
     <>
       <script
@@ -218,16 +224,42 @@ async function Blog({ params }: { params: Promise<{ id: string }> }) {
 
         <BlogAudioSummary blogId={blogId} />
 
-        <div className="mt-5 w-full flex flex-col justify-start items-start gap-y-10 md:gap-y-12">
-          {data?.map((section) => (
-            <SectionShowcase key={section.id} section={section} />
-          ))}
+        {/* Mobile & Tablet Collapsible Table of Contents */}
+        {tocItems.length > 0 && (
+          <div className="block lg:hidden w-full mt-1">
+            <MobileTableOfContents items={tocItems} />
+          </div>
+        )}
+
+        {/* Article Sections & Desktop Sticky Right TOC */}
+        <div className="relative mt-4 w-full">
+          {/* Main Article Content */}
+          <div className="w-full flex flex-col justify-start items-start gap-y-10 md:gap-y-12">
+            {data?.map((section) => {
+              const matchingToc = tocItems.find((t) => t.title === section.heading);
+              return (
+                <SectionShowcase
+                  key={section.id}
+                  section={section}
+                  sectionId={matchingToc?.id}
+                />
+              );
+            })}
+          </div>
+
+          {/* Right Sticky Table of Contents Sidebar */}
+          {tocItems.length > 0 && (
+            <aside className="hidden lg:block absolute left-[calc(100%+1.25rem)] xl:left-[calc(100%+1.75rem)] 2xl:left-[calc(100%+2.5rem)] top-0 h-full w-[210px] xl:w-[230px] 2xl:w-[250px] pointer-events-none">
+              <div className="sticky top-28 pointer-events-auto">
+                <TableOfContents items={tocItems} />
+              </div>
+            </aside>
+          )}
         </div>
 
-        <div className="fixed top-[90vh] left-[80vw]">
+        <div className="fixed bottom-6 right-6 z-40">
           <ScrollToUp />
         </div>
-        <div className="fixed right-10 flex flex-col"></div>
 
         <div className="mt-10 mb-10 w-full">
           <div className="text-foreground text-sm md:text-xl px-4 py-2 border-2 border-border w-fit bg-card rounded-xl">

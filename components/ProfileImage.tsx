@@ -25,17 +25,17 @@ function ProfileImage() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.5, duration: 1, ease: "easeInOut" }}
-      className="w-full h-full flex flex-col justify-start items-center gap-y-7"
+      className="w-full flex flex-col justify-start items-center gap-y-6 md:gap-y-6 lg:gap-y-8"
     >
-      <div className="size-28 md:size-36 rounded-full object-cover border-2 border-border md:mr-auto md:ml-5 mt-5">
+      <div className="size-28 md:size-36 lg:size-44 xl:size-48 rounded-full object-cover border-2 md:border-3 border-border md:mr-auto md:ml-0 mt-2 md:mt-0 shadow-md">
         <img
           className="w-full h-full object-cover rounded-full"
           src="https://res.cloudinary.com/dlnzbkyit/image/upload/v1765542527/wmremove-transformed_hr1m9s.jpg"
           alt="Akarsh Jha"
         />
       </div>
-      <div className="w-full flex flex-col justify-center items-center gap-y-3 mt-3">
-        <div className="text-2xl md:text-3xl text-foreground font-semibold text-center md:text-left md:mr-auto font-sans">
+      <div className="w-full flex flex-col justify-center items-center gap-y-3 md:gap-y-3 lg:gap-y-4 mt-1 md:mt-0">
+        <div className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-foreground font-bold text-center md:text-left md:mr-auto font-sans leading-tight">
           <h2>
             Hi, I'm Akarsh Jha —{" "}
             <span className="text-foreground/60">
@@ -44,8 +44,8 @@ function ProfileImage() {
           </h2>
         </div>
 
-        <div className="text-center md:text-left mt-2 tracking-wide leading-snug selection:text-foreground">
-          <p className="text-lg md:text-xl text-foreground/60">
+        <div className="text-center md:text-left mt-2 md:mt-2 lg:mt-3 tracking-wide leading-relaxed selection:text-foreground">
+          <p className="text-lg md:text-xl lg:text-2xl xl:text-[1.55rem] text-foreground/70 font-normal">
             I develop interactive web apps with{" "}
             <span className="inline-flex align-middle">
               <TechShow
@@ -94,18 +94,18 @@ function ProfileImage() {
           </p>
         </div>
       </div>
-      <div className="w-full md:mr-auto md:ml-2 mt-4 flex flex-wrap justify-center md:justify-start items-center gap-4">
-        <Button onClick={() => window.open('https://drive.google.com/file/d/1kH9rMNOrtXTIoBkWWBmSU4ELEZjYCUZh/view?usp=sharing',"_blank")} className="bg-primary border-2 border-border hover:bg-accent text-black font-semibold flex-1 md:flex-none">
-          <PiReadCvLogo /> Resume/CV
+      <div className="w-full md:mr-auto md:ml-0 mt-3.5 md:mt-4 lg:mt-6 flex flex-wrap justify-center md:justify-start items-center gap-3.5 md:gap-4 lg:gap-5">
+        <Button onClick={() => window.open('https://drive.google.com/file/d/1kH9rMNOrtXTIoBkWWBmSU4ELEZjYCUZh/view?usp=sharing',"_blank")} className="bg-primary border-2 border-border hover:bg-accent text-black font-semibold flex-1 md:flex-none text-sm md:text-base lg:text-lg px-4 md:px-6 lg:px-7 py-2.5 md:py-5 lg:py-6 rounded-xl cursor-pointer">
+          <PiReadCvLogo className="text-base md:text-lg lg:text-xl" /> Resume/CV
         </Button>
-       <Link href={'/contact'}>
-        <Button className="bg-secondary border-2 border-border hover:bg-accent text-black font-semibold flex-1 md:flex-none">
-          <IoIosSend /> Get In Touch
+       <Link href={'/contact'} className="flex-1 md:flex-none">
+        <Button className="w-full bg-secondary border-2 border-border hover:bg-accent text-black font-semibold text-sm md:text-base lg:text-lg px-4 md:px-6 lg:px-7 py-2.5 md:py-5 lg:py-6 rounded-xl cursor-pointer">
+          <IoIosSend className="text-base md:text-lg lg:text-xl" /> Get In Touch
         </Button>
        </Link>
       </div>
 
-      <div className="mt-5 w-full md:mr-auto md:ml-2 flex flex-wrap justify-center md:justify-start items-center gap-3">
+      <div className="mt-4 md:mt-3 lg:mt-4 w-full md:mr-auto md:ml-0 flex flex-wrap justify-center md:justify-start items-center gap-2.5 md:gap-3 lg:gap-3.5">
         {[
           {
             name: "Github",
@@ -137,10 +137,10 @@ function ProfileImage() {
             <div key={index}>
               <Button
                 onClick={() => window.open(item.link, "_blank")}
-                className="bg-card cursor-pointer group relative hover:bg-accent text-foreground text-sm border-2 border-border p-2 md:p-3"
+                className="bg-card cursor-pointer group relative hover:bg-accent text-foreground text-sm border-2 border-border p-2 md:p-3 lg:p-3.5 rounded-xl"
               >
-                <item.icon className="text-base md:text-sm" />
-                <span className="hidden md:block absolute group-hover:scale-100 scale-0 -top-full -translate-y-2 left-1/2 -translate-x-1/2 bg-card p-2 rounded-2xl text-xs text-foreground transition-all">
+                <item.icon className="text-base md:text-lg lg:text-xl" />
+                <span className="hidden md:block absolute group-hover:scale-100 scale-0 -top-full -translate-y-2 left-1/2 -translate-x-1/2 bg-card p-2 rounded-2xl text-xs lg:text-sm text-foreground transition-all">
                   {item.name}
                 </span>
               </Button>

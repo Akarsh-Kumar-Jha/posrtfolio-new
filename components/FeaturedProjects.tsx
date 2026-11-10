@@ -2,8 +2,7 @@
 import React from 'react'
 import ProjectShowcase from './ProjectShowcase';
 import { IconType } from 'react-icons';
-import { SiExpress, SiGithub, SiGoogle, SiLangchain, SiMongodb, SiNodedotjs, SiPrisma, SiReact, SiSocketdotio, SiSupabase, SiZod } from 'react-icons/si';
-import { TbCpu, TbHierarchy3 } from 'react-icons/tb';
+import { SiExpress, SiGoogle, SiMongodb, SiReact, SiSocketdotio } from 'react-icons/si';
 import { Button } from './ui/button';
 import Link from 'next/link';
 
@@ -54,20 +53,20 @@ function FeaturedProjects() {
   ];
 
   return (
-    <div className='min-h-screen xl:min-h-fit xl:py-10 w-full flex flex-col justify-center items-center gap-y-10 xl:gap-y-6'>
-      <h2 className='text-2xl md:text-3xl text-foreground text-left self-start border-b-2 border-border pb-1 mb-3 md:mb-4'>
+    <div id='projects' className='min-h-screen w-full flex flex-col justify-center items-center py-12 md:py-14 lg:py-16 gap-y-8 md:gap-y-8 lg:gap-y-10'>
+      <h2 className='text-2xl md:text-3xl lg:text-4xl font-bold text-foreground text-left self-start border-b-2 border-border pb-1.5 mb-1'>
         <span className='text-foreground/60'>Featured</span> Projects
       </h2>
-      <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-5 md:gap-y-3'>
+      <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 lg:gap-8 justify-items-stretch items-stretch'>
         {Featuredprojects.map((project: Project) => {
           return (
             <ProjectShowcase key={project.id} project={project} />
           )
         })}
       </div>
-      <div className='mt-5 mb-5'>
+      <div className='mt-3 md:mt-4 lg:mt-6'>
         <Link href='/projects'>
-          <Button className='bg-primary border-2 border-border cursor-pointer hover:scale-95 hover:bg-accent text-black font-semibold'>
+          <Button className='bg-primary border-2 border-border cursor-pointer hover:scale-95 hover:bg-accent text-black font-semibold text-sm md:text-base lg:text-lg px-5 md:px-7 lg:px-8 py-2.5 md:py-3.5 lg:py-4 rounded-xl'>
             See More Projects...
           </Button>
         </Link>

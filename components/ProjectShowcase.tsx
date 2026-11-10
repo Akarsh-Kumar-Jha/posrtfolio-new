@@ -21,16 +21,15 @@ interface Project {
   }[];
 };
 
-
 function ProjectShowcase({ project }: { project: Project }) {
   return (
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 200, damping: 15 }}
       onClick={() => window.open(project.link, '_blank')}
-      className="group font-serif cursor-pointer h-[520px] w-full sm:w-80 rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-shadow"
+      className="group font-serif cursor-pointer h-[520px] md:h-[530px] lg:h-[550px] xl:h-[570px] w-full sm:w-80 md:w-full rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-shadow"
     >
-      <div className="h-48 shrink-0 w-full overflow-hidden">
+      <div className="h-48 md:h-48 lg:h-52 shrink-0 w-full overflow-hidden">
         <motion.img
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.4 }}
@@ -40,17 +39,17 @@ function ProjectShowcase({ project }: { project: Project }) {
         />
       </div>
 
-      <div className="flex-1 w-full px-4 py-4 sm:px-4 sm:py-3 flex flex-col">
-        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight line-clamp-1">
+      <div className="flex-1 w-full px-4 py-4 sm:px-4 sm:py-3 md:px-5 md:py-4 lg:px-6 lg:py-5 flex flex-col">
+        <h2 className="text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-semibold tracking-tight line-clamp-1">
           {project.title}
         </h2>
 
-        <p className="text-sm text-foreground/70 mt-2 leading-relaxed">
+        <p className="text-sm md:text-sm lg:text-base text-foreground/70 mt-2 md:mt-2.5 leading-relaxed line-clamp-3">
           {project.description}
         </p>
 
         <div className="mt-auto pt-4">
-          <h3 className="text-base sm:text-lg font-semibold border-b border-border pb-1 mb-3">
+          <h3 className="text-base sm:text-lg lg:text-xl font-semibold border-b border-border pb-1 mb-3">
             Tech Used
           </h3>
 
@@ -75,7 +74,7 @@ function ProjectShowcase({ project }: { project: Project }) {
                   >
                     <tech.icon
                       style={{ color: tech.color }}
-                      className="text-xl sm:text-2xl"
+                      className="text-xl sm:text-2xl lg:text-3xl"
                     />
                   </motion.div>
 
@@ -100,9 +99,9 @@ function ProjectShowcase({ project }: { project: Project }) {
             e.stopPropagation();
             window.open(project.github || project.link, '_blank');
           }} 
-          className="w-full bg-secondary hover:bg-accent cursor-pointer border-2 border-border text-foreground dark:text-black font-semibold"
+          className="w-full bg-secondary hover:bg-accent cursor-pointer border-2 border-border text-foreground dark:text-black font-semibold text-sm md:text-base py-2.5 md:py-3 rounded-xl"
         >
-          <FaGithub /> Repository
+          <FaGithub className="text-base md:text-lg" /> Repository
         </Button>
       </div>
     </motion.div>

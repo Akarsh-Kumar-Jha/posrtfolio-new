@@ -28,18 +28,18 @@ async function FeaturedBlogs() {
     .returns<Blog[]>();
 
   return (
-    <div className="w-full min-h-screen flex flex-col justify-center items-start gap-y-10 py-10">
-      <h2 className="text-2xl md:text-3xl text-foreground text-left self-start border-b-2 border-border pb-1 mb-3 md:mb-4">
+    <div id='blogs' className="w-full min-h-screen flex flex-col justify-center items-start gap-y-8 md:gap-y-8 lg:gap-y-10 py-12 md:py-14 lg:py-16">
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground text-left self-start border-b-2 border-border pb-1.5 mb-1">
         <span className="text-foreground/60">Featured</span> Blogs
       </h2>
-      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-x-5 md:gap-y-3 justify-items-center">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 lg:gap-8 justify-items-stretch items-stretch">
         {data?.map((blog: Blog) => {
           return <BlogShowcase key={blog.id} blog={blog} />
         })}
       </div>
-      <div className="mt-5 mb-5 w-full flex justify-center items-center">
+      <div className="mt-3 md:mt-4 lg:mt-6 w-full flex justify-center items-center">
         <Link href="/blogs">
-          <Button className="bg-primary border-2 border-border cursor-pointer hover:scale-95 hover:bg-accent text-black font-semibold">
+          <Button className="bg-primary border-2 border-border cursor-pointer hover:scale-95 hover:bg-accent text-black font-semibold text-sm md:text-base lg:text-lg px-5 md:px-7 lg:px-8 py-2.5 md:py-3.5 lg:py-4 rounded-xl">
             See More Blogs...
           </Button>
         </Link>

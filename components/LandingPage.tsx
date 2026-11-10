@@ -3,8 +3,8 @@ import ProfileImage from './ProfileImage'
 
 function LandingPage() {
   return (
-    <div className='w-full min-h-[80vh] md:h-screen xl:h-auto xl:min-h-[70vh] flex flex-col justify-center md:justify-evenly items-center gap-y-5 py-10 md:py-0 xl:py-12'>
-      <section id='#home' className='h-auto md:h-[75vh] w-full flex items-center justify-center'>
+    <div className='w-full min-h-[85vh] md:min-h-[calc(100vh-4.5rem)] lg:min-h-[calc(100vh-4.5rem)] flex flex-col justify-center items-center py-8 md:py-6 lg:py-10'>
+      <section id='#home' className='h-auto w-full flex items-center justify-center'>
         <ProfileImage />
       </section>
     </div>

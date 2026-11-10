@@ -19,11 +19,11 @@ function ScrollToUp() {
     <button
       type="button"
       onClick={handleScrollToTop}
-      className="cursor-pointer bg-transparent border-0 p-0 transition-transform hover:scale-110 active:scale-95 focus:outline-none"
+      className="cursor-pointer flex items-center justify-center p-2 rounded-full bg-card/90 dark:bg-[#121212]/90 border-2 border-border shadow-md hover:shadow-xl hover:scale-110 active:scale-95 transition-all backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       aria-label="Scroll to top"
       title="Scroll to top"
     >
-      <BiUpArrowCircle className="text-4xl text-accent" />
+      <BiUpArrowCircle className="text-2xl sm:text-3xl text-primary" />
     </button>
   );
 }
