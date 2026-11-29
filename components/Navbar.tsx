@@ -11,7 +11,7 @@ function Navbar() {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             transition={{ duration: 1, delay: 0.5 }} 
-            className="h-auto min-h-[10vh] md:min-h-0 md:h-18 lg:h-16 w-full sticky top-0 z-50 flex flex-row items-center justify-between py-4 px-1 md:py-2.5 md:px-3 border-b-2 border-border backdrop-blur-lg"
+            className="h-auto min-h-[10vh] max-sm:h-18 max-sm:min-h-0 max-sm:py-2 md:min-h-0 md:h-18 lg:h-16 w-full sticky top-0 z-50 flex flex-row items-center justify-between py-4 px-1 md:py-2.5 md:px-3 border-b-2 border-border backdrop-blur-lg"
         >
             <motion.div
                 style={{ scaleX: scrollYProgress } as MotionStyle}

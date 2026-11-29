@@ -176,6 +176,10 @@
   }
   html {
     scroll-padding-top: 5rem;
+
+    @media (width < 40rem) {
+      scroll-padding-top: 4.5rem;
+    }
   }
   html:not(.lenis) {
     scroll-behavior: smooth;

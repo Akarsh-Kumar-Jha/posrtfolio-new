@@ -53,7 +53,7 @@ function FeaturedProjects() {
   ];
 
   return (
-    <div id='projects' className='min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-4.5rem)] desktop:min-h-[calc(100svh-5rem)] w-full flex flex-col justify-center items-center py-4 md:py-5 desktop:py-8 gap-y-3.5 md:gap-y-4 desktop:gap-y-5 wide-desktop:gap-y-7'>
+    <div id='projects' className='min-h-[calc(100vh-4rem)] max-sm:min-h-[calc(100svh-4.5rem)] md:min-h-[calc(100vh-4.5rem)] desktop:min-h-[calc(100svh-5rem)] w-full flex flex-col justify-center items-center py-4 md:py-5 desktop:py-8 gap-y-3.5 md:gap-y-4 desktop:gap-y-5 wide-desktop:gap-y-7'>
       <h2 className='text-xl sm:text-2xl md:text-2xl desktop:text-[clamp(1.875rem,2vw,2.25rem)] font-bold text-foreground text-left self-start border-b-2 border-border pb-1 md:pb-1.5 desktop:pb-2 mb-1 md:mb-5 desktop:mb-0 wide-desktop:text-[2.5rem]'>
         <span className='text-foreground/60'>Featured</span> Projects
       </h2>
