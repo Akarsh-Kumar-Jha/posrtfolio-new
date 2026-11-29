@@ -1,4 +1,5 @@
 'use client';
+import { profile } from "@/lib/site-profile";
 import React, { useRef } from 'react'
 import { motion } from 'framer-motion';
 import { SiCplusplus, SiExpress, SiFramer, SiGit, SiJavascript, SiLangchain, SiMongodb, SiNextdotjs, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
@@ -7,7 +8,7 @@ import { TbHierarchy3 } from 'react-icons/tb';
 function AboutMe() {
     const constraintsRef = useRef<HTMLDivElement>(null);
     return (
-        <section id='about' className='min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-4.5rem)] desktop:min-h-screen w-full flex flex-col justify-center items-center gap-y-3.5 md:gap-y-5 desktop:gap-y-10 py-4 md:py-6 desktop:py-16'>
+        <section id='about' className='min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-4.5rem)] desktop:min-h-screen compact-laptop:min-h-0 w-full flex flex-col justify-center items-center gap-y-3.5 md:gap-y-5 desktop:gap-y-10 py-4 md:py-6 desktop:py-16'>
             <h2 className='text-xl sm:text-2xl md:text-3xl desktop:text-4xl font-bold text-foreground text-left self-start border-b-2 border-border pb-1 md:pb-1.5 desktop:pb-2'>
                 <span className='text-foreground/60'>About</span> MySelf
             </h2>
@@ -21,7 +22,7 @@ function AboutMe() {
                     transition={{ duration: 1 }} 
                     className='w-28 sm:w-32 md:w-44 desktop:w-60 p-1.5 md:p-2 flex justify-center items-center bg-card rounded-2xl shrink-0'
                 >
-                    <img className='w-full rounded-2xl border-2 border-border object-cover aspect-square' src="https://res.cloudinary.com/dlnzbkyit/image/upload/v1765542527/wmremove-transformed_hr1m9s.jpg" alt="Akarsh Jha" />
+                    <img className='w-full rounded-2xl border-2 border-border object-cover aspect-square' src={profile.image} alt="Portrait of Akarsh Jha" />
                 </motion.div>
             </div>
 

@@ -1,14 +1,15 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/site-profile';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: '*',
+        userAgent: ['*', 'OAI-SearchBot'],
         allow: '/',
         disallow: ['/api/'],
       },
     ],
-    sitemap: 'https://www.akarshjha.dev/sitemap.xml',
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

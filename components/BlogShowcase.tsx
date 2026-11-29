@@ -33,11 +33,11 @@ function BlogShowcase({ blog }: { blog: Blog }) {
   const readTime = Math.max(3, Math.min(8, Math.ceil(wordCount / 8)));
 
   return (
-    <Link href={`/blogs/${blog.id}`} className="w-full sm:w-80 md:w-full block group">
+    <Link href={`/blogs/${blog.id}`} className="w-full sm:w-80 md:w-full flex group">
       <motion.div
         whileHover={{ y: -6 }}
         transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-        className="relative cursor-pointer h-[410px] md:h-[440px] desktop:h-[530px] w-full sm:w-80 md:w-full rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-all font-sans"
+        className="relative cursor-pointer min-h-[410px] md:min-h-[440px] desktop:min-h-[530px] w-full sm:w-80 md:w-full rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-all font-sans"
       >
         {/* Pinned Badge */}
         {blog.pinned && (
@@ -59,7 +59,7 @@ function BlogShowcase({ blog }: { blog: Blog }) {
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 w-full p-3.5 md:p-4 desktop:p-6 flex flex-col justify-between overflow-hidden">
+        <div className="flex-1 w-full p-3.5 md:p-4 desktop:p-6 flex flex-col justify-between">
           <div>
             {/* Meta row: Date and Reading Time */}
             <div className="flex items-center gap-2 text-[11px] md:text-xs desktop:text-sm text-foreground/60 mb-1 desktop:mb-2 font-mono">
@@ -85,11 +85,11 @@ function BlogShowcase({ blog }: { blog: Blog }) {
           {/* Bottom Area: Tags and Read Article CTA */}
           <div className="mt-auto pt-2 desktop:pt-3 flex flex-col gap-y-2 desktop:gap-y-3">
             {/* Tags */}
-            <div className="flex flex-row flex-wrap gap-1 desktop:gap-1.5 justify-start items-center max-h-12 overflow-hidden">
+            <div className="flex flex-row flex-wrap gap-1.5 justify-start items-center">
               {blog.tags?.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] md:text-[11px] desktop:text-xs font-medium text-foreground/80 bg-muted/80 border border-border/50 rounded-md px-1.5 py-0.5 desktop:px-2.5 desktop:py-1 font-mono group-hover:border-border transition-colors"
+                  className="text-[10px] md:text-[11px] desktop:text-xs font-medium text-foreground/80 bg-muted/80 border border-border/50 rounded-md px-1.5 py-0.5 desktop:px-2.5 desktop:py-1 font-mono max-w-full wrap-anywhere group-hover:border-border transition-colors"
                 >
                   #{tag}
                 </span>

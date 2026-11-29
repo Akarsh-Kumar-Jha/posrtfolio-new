@@ -1,3 +1,4 @@
+import { profile, siteUrl, serializeJsonLd } from "@/lib/site-profile";
 export const dynamic = "force-dynamic";
 
 import BlogAudioSummary from "@/components/blog/BlogAudioSummary";
@@ -61,7 +62,7 @@ export async function generateMetadata(
 
   if (error || !blog) {
     return {
-      title: "Blog Not Found | Akarsh Jha",
+      title: "Blog Not Found",
       description: "The requested blog article does not exist.",
       robots: {
         index: false,
@@ -70,16 +71,16 @@ export async function generateMetadata(
     };
   }
 
-  const blogUrl = `https://www.akarshjha.dev/blogs/${blog.id}`;
+  const blogUrl = `${siteUrl}/blogs/${blog.id}`;
   const keywords = blog.tags?.length
     ? [...blog.tags, "Akarsh Jha", "Tech Blog", "AI Engineering", "Full Stack"]
     : ["Akarsh Jha", "Tech Blog", "AI Engineering", "Full Stack"];
 
   return {
-    title: `${blog.title} | Akarsh Jha`,
+    title: blog.title,
     description: blog.description,
     keywords,
-    authors: [{ name: "Akarsh Jha", url: "https://www.akarshjha.dev" }],
+    authors: [{ name: "Akarsh Jha", url: siteUrl }],
     creator: "Akarsh Jha",
     publisher: "Akarsh Jha",
     alternates: {
@@ -93,7 +94,7 @@ export async function generateMetadata(
       type: "article",
       publishedTime: blog.created_at,
       modifiedTime: blog.updated_at || blog.created_at,
-      authors: ["Akarsh Jha"],
+      authors: [siteUrl],
       tags: blog.tags || [],
       images: [
         {
@@ -166,17 +167,18 @@ async function Blog({ params }: { params: Promise<{ id: string }> }) {
     author: {
       "@type": "Person",
       name: "Akarsh Jha",
-      url: "https://www.akarshjha.dev",
-      jobTitle: "AI Engineer Trainee & Full-Stack Developer",
+      url: siteUrl,
+      "@id": profile.id,
+      image: profile.image,
     },
     publisher: {
       "@type": "Person",
       name: "Akarsh Jha",
-      url: "https://www.akarshjha.dev",
+      url: siteUrl,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://www.akarshjha.dev/blogs/${blogId}`,
+      "@id": `${siteUrl}/blogs/${blogId}`,
     },
     keywords: BlogDetails.tags?.join(", "),
   };
@@ -188,7 +190,7 @@ async function Blog({ params }: { params: Promise<{ id: string }> }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <div className="mt-8 md:mt-16 relative w-full flex flex-col justify-start items-start gap-y-6 md:gap-y-7">
         <Link href={"/blogs"}>

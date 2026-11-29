@@ -1,44 +1,39 @@
 import React from "react";
 
-async function RandomQuote() {
-  let quoteData = null;
-  let error = false;
+const randomQuoteUrl =
+  "https://prod-main-api-704464-00tre1p1erm.compute.instacloud-edge.com/api/v1/public/quotes/quote/random";
 
+const fallbackQuotes = [
+  { content: "Well done is better than well said.", author: "Benjamin Franklin" },
+  { content: "Lost time is never found again.", author: "Benjamin Franklin" },
+];
+
+async function getQuote() {
   try {
-    const res = await fetch(
-      "https://api.freeapi.app/api/v1/public/quotes/quote/random",
-      { cache: "no-store" }
-    );
+    const response = await fetch(randomQuoteUrl, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
 
-    if (!res.ok) throw new Error("Failed to fetch");
-
-    const data = await res.json();
-    quoteData = data?.data;
-  } catch (err) {
-    error = true;
+    if (response.ok) {
+      const { data } = await response.json();
+      if (typeof data?.content === "string" && data.content.trim()) {
+        return {
+          content: data.content.trim(),
+          author:
+            (typeof data.author === "string" && data.author.trim()) || "Unknown",
+        };
+      }
+    }
+  } catch {
+    // Keep the quote section available when FreeAPI is unreachable.
   }
 
-  if (error) {
-    return (
-      <div className="w-full flex justify-center">
-        <div className="px-4 py-3 bg-card border-2 border-border rounded-2xl">
-          <p className="text-sm text-foreground/70 italic">
-            Failed to load quote.
-          </p>
-        </div>
-      </div>
-    );
-  }
+  return fallbackQuotes[Math.floor(Math.random() * fallbackQuotes.length)];
+}
 
-  if (!quoteData) {
-    return (
-      <div className="w-full flex justify-center">
-        <div className="px-4 py-3 bg-card border-2 border-border rounded-2xl animate-pulse">
-          <p className="text-sm text-foreground/50">Loading quote...</p>
-        </div>
-      </div>
-    );
-  }
+async function RandomQuote() {
+  const quote = await getQuote();
 
   return (
     <div className="w-full flex justify-center px-4">
@@ -47,17 +42,17 @@ async function RandomQuote() {
                    bg-card border-2 border-border rounded-2xl"
       >
         <p className="text-sm md:text-lg italic text-foreground leading-relaxed">
-          “{quoteData.content}”
+          “{quote.content}”
         </p>
 
-       <div className="flex flex-col items-end gap-1">
-  <span className="text-sm md:text-base text-foreground/70">
-    — {quoteData.author || "Unknown"}
-  </span>
-<span className="text-xs italic text-foreground/40">
-  (sorry for jyada gyaan 😅)
-</span>
-</div>
+        <div className="flex flex-col items-end gap-1">
+          <span className="text-sm md:text-base text-foreground/70">
+            — {quote.author}
+          </span>
+          <span className="text-xs italic text-foreground/40">
+            (sorry for jyada gyaan 😅)
+          </span>
+        </div>
       </div>
     </div>
   );

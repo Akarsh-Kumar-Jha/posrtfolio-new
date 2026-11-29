@@ -1,4 +1,5 @@
 "use client";
+import { profile } from "@/lib/site-profile";
 import React from "react";
 import { motion } from "framer-motion";
 import TechShow from "./TechShow";
@@ -30,19 +31,19 @@ function ProfileImage() {
       <div className="size-24 sm:size-28 md:size-32 desktop:size-44 rounded-full object-cover border-2 desktop:border-3 border-border md:mr-auto md:ml-0 shadow-sm">
         <img
           className="w-full h-full object-cover rounded-full"
-          src="https://res.cloudinary.com/dlnzbkyit/image/upload/v1765542527/wmremove-transformed_hr1m9s.jpg"
-          alt="Akarsh Jha"
+          src={profile.image}
+          alt="Portrait of Akarsh Jha"
         />
       </div>
 
       <div className="w-full flex flex-col justify-center items-center md:items-start gap-y-2 desktop:gap-y-3 mt-1">
         <div className="text-xl sm:text-2xl md:text-3xl desktop:text-4xl text-foreground font-bold text-center md:text-left md:mr-auto font-sans leading-tight">
-          <h2>
+          <h1>
             Hi, I'm Akarsh Jha —{" "}
             <span className="text-foreground/60">
               A Full Stack web developer.
             </span>
-          </h2>
+          </h1>
         </div>
 
         <div className="text-center md:text-left mt-1 desktop:mt-2 tracking-normal leading-relaxed selection:text-foreground">
@@ -114,12 +115,12 @@ function ProfileImage() {
         {[
           {
             name: "Github",
-            link: "https://github.com/Akarsh-Kumar-Jha",
+            link: profile.profiles.GitHub,
             icon: FaGithub,
           },
           {
             name: "Linkedin",
-            link: "https://www.linkedin.com/in/akarsh-kumar-jha-178b19297/",
+            link: profile.profiles.LinkedIn,
             icon: FaLinkedin,
           },
           {
@@ -129,7 +130,7 @@ function ProfileImage() {
           },
           {
             name: "X",
-            link: "https://x.com/AkarshJha_",
+            link: profile.profiles.X,
             icon: CiTwitter,
           },
           {

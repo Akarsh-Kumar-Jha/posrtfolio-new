@@ -6,16 +6,17 @@ import Navbar from "@/components/Navbar";
 import { Toaster } from "react-hot-toast";
 import SmoothScroll from "@/components/SmoothScroll";
 
+import { profile, siteUrl } from "@/lib/site-profile";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.akarshjha.dev/"),
+  metadataBase: new URL(siteUrl),
 
   title: {
     default: "Akarsh Jha | AI Engineer & Full Stack Developer",
     template: "%s | Akarsh Jha",
   },
 
-  description:
-    "Portfolio of Akarsh Jha, an AI Engineer Trainee and Full-Stack Developer building intelligent AI-powered applications, multi-agent systems, and scalable web solutions using React, Next.js, LangChain, and LangGraph.",
+  description: profile.description,
 
   icons: {
     icon: "/favicon.ico",
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     "Software Engineer",
   ],
 
-  authors: [{ name: "Akarsh Jha", url: "https://www.akarshjha.dev" }],
+  authors: [{ name: "Akarsh Jha", url: siteUrl }],
   creator: "Akarsh Jha",
   publisher: "Akarsh Jha",
   category: "technology",
@@ -58,14 +59,12 @@ export const metadata: Metadata = {
     title: "Akarsh Jha | AI Engineer & Full Stack Developer",
     description:
       "Explore AI-powered applications, multi-agent systems, full-stack projects, and technical blogs by Akarsh Jha.",
-    url: "https://www.akarshjha.dev/",
+    url: "/",
     siteName: "Akarsh Jha Portfolio",
     images: [
       {
-        url: "https://res.cloudinary.com/dlnzbkyit/image/upload/v1787217548/repoLens_showcase_kyqjzk.png",
-        width: 1200,
-        height: 630,
-        alt: "Akarsh Jha - AI Engineer & Full Stack Developer Portfolio",
+        url: profile.image,
+        alt: "Portrait of Akarsh Jha",
       },
     ],
     locale: "en_US",
@@ -73,13 +72,11 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Akarsh Jha | AI Engineer & Full Stack Developer",
     description:
       "AI-powered applications, multi-agent systems, and full-stack software engineering by Akarsh Jha.",
-    images: [
-      "https://res.cloudinary.com/dlnzbkyit/image/upload/v1787217548/repoLens_showcase_kyqjzk.png",
-    ],
+    images: [{ url: profile.image, alt: "Portrait of Akarsh Jha" }],
     creator: "@AkarshJha_",
     site: "@AkarshJha_",
   },
@@ -97,45 +94,6 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Akarsh Jha",
-  url: "https://www.akarshjha.dev",
-  jobTitle: "AI Engineer Trainee & Full-Stack Developer",
-  sameAs: [
-    "https://github.com/Akarsh-Kumar-Jha",
-    "https://twitter.com/AkarshJha_",
-    "https://www.linkedin.com/in/akarsh-kumar-jha",
-  ],
-  knowsAbout: [
-    "Artificial Intelligence",
-    "Multi-Agent Systems",
-    "LangChain",
-    "LangGraph",
-    "Full-Stack Web Development",
-    "React",
-    "Next.js",
-    "Node.js",
-    "PostgreSQL",
-    "MongoDB",
-    "TypeScript",
-  ],
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Akarsh Jha Portfolio",
-  url: "https://www.akarshjha.dev",
-  description:
-    "Portfolio and technical articles by Akarsh Jha on AI engineering, multi-agent systems, and full-stack development.",
-  author: {
-    "@type": "Person",
-    name: "Akarsh Jha",
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -143,16 +101,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
-      </head>
       <body className="font-sans antialiased bg-background text-foreground w-full overflow-x-hidden">
         <ThemeProvider
           attribute="class"
@@ -161,7 +109,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SmoothScroll>
-            <div className="w-[92%] md:w-[75%] lg:w-[50%] mx-auto">
+            <div className="w-[92%] md:w-[75%] lg:w-[50%] compact-laptop:w-[clamp(48rem,70vw,64rem)] mx-auto">
               <Toaster />
               <Navbar />
               <main>{children}</main>
