@@ -109,7 +109,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SmoothScroll>
-            <div className="w-[92%] md:w-[75%] lg:w-[50%] compact-laptop:w-[clamp(48rem,70vw,64rem)] mx-auto">
+            <div className="w-[92%] md:w-[75%] lg:w-[50%] mx-auto">
               <Toaster />
               <Navbar />
               <main>{children}</main>

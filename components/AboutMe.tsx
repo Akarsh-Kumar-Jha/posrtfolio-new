@@ -8,7 +8,7 @@ import { TbHierarchy3 } from 'react-icons/tb';
 function AboutMe() {
     const constraintsRef = useRef<HTMLDivElement>(null);
     return (
-        <section id='about' className='min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-4.5rem)] desktop:min-h-screen compact-laptop:min-h-0 w-full flex flex-col justify-center items-center gap-y-3.5 md:gap-y-5 desktop:gap-y-10 py-4 md:py-6 desktop:py-16'>
+        <section id='about' className='min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-4.5rem)] desktop:min-h-screen w-full flex flex-col justify-center items-center gap-y-3.5 md:gap-y-5 desktop:gap-y-10 py-4 md:py-6 desktop:py-16'>
             <h2 className='text-xl sm:text-2xl md:text-3xl desktop:text-4xl font-bold text-foreground text-left self-start border-b-2 border-border pb-1 md:pb-1.5 desktop:pb-2'>
                 <span className='text-foreground/60'>About</span> MySelf
             </h2>

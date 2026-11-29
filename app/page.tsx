@@ -41,7 +41,7 @@ const homepageJsonLd = {
 
 async function HomePage() {
   return (
-   <div className='w-full flex flex-col gap-y-12 md:gap-y-0 compact-laptop:gap-y-[clamp(2rem,5vh,3rem)]'>
+   <div className='w-full flex flex-col gap-y-12 md:gap-y-0'>
      <script
        type="application/ld+json"
        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homepageJsonLd) }}
@@ -52,7 +52,7 @@ async function HomePage() {
      <Suspense fallback={<div>Loading...</div>}>
        <FeaturedBlogs />
      </Suspense>
-     <div className="w-full py-8 md:py-12 compact-laptop:pt-0 compact-laptop:pb-8">
+     <div className="w-full py-8 md:py-12">
        <Suspense fallback={<div>Loading...</div>}>
          <RandomQuote />
        </Suspense>

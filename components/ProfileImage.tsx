@@ -37,8 +37,8 @@ function ProfileImage() {
       </div>
 
       <div className="w-full flex flex-col justify-center items-center md:items-start gap-y-2 desktop:gap-y-3 mt-1">
-        <div className="text-xl sm:text-2xl md:text-3xl desktop:text-4xl text-foreground font-bold text-center md:text-left md:mr-auto font-sans leading-tight">
-          <h1>
+        <div className="text-xl sm:text-2xl md:text-3xl desktop:text-[clamp(1.875rem,2vw,2.25rem)] text-foreground font-bold text-center md:text-left md:mr-auto font-sans leading-tight">
+          <h1 className="text-balance">
             Hi, I'm Akarsh Jha —{" "}
             <span className="text-foreground/60">
               A Full Stack web developer.
@@ -47,7 +47,7 @@ function ProfileImage() {
         </div>
 
         <div className="text-center md:text-left mt-1 desktop:mt-2 tracking-normal leading-relaxed selection:text-foreground">
-          <p className="text-sm sm:text-base md:text-base desktop:text-xl text-foreground/75 font-normal">
+          <p className="text-sm sm:text-base md:text-base desktop:text-[clamp(1.125rem,1.15vw,1.25rem)] text-foreground/75 font-normal">
             I develop interactive web apps with{" "}
             <span className="inline-flex align-middle">
               <TechShow
