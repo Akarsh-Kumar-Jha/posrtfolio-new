@@ -27,9 +27,9 @@ function ProjectShowcase({ project }: { project: Project }) {
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 200, damping: 15 }}
       onClick={() => window.open(project.link, '_blank')}
-      className="group font-serif cursor-pointer h-[420px] md:h-[430px] desktop:h-[550px] w-full sm:w-80 md:w-full rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-shadow"
+      className="group font-serif cursor-pointer h-[420px] md:h-[430px] desktop:h-auto desktop:min-h-[400px] wide-desktop:min-h-[clamp(30rem,61svh,34rem)] w-full sm:w-80 md:w-full rounded-2xl bg-card border-2 border-border overflow-hidden flex flex-col shadow-sm hover:shadow-xl transition-shadow"
     >
-      <div className="h-36 md:h-36 desktop:h-52 shrink-0 w-full overflow-hidden border-b-2 border-border">
+      <div className="h-36 md:h-36 desktop:h-[clamp(9rem,23svh,11rem)] wide-desktop:h-[clamp(13rem,28svh,16rem)] shrink-0 w-full overflow-hidden border-b-2 border-border">
         <motion.img
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.4 }}
@@ -39,17 +39,17 @@ function ProjectShowcase({ project }: { project: Project }) {
         />
       </div>
 
-      <div className="flex-1 w-full p-3.5 md:p-4 desktop:p-6 flex flex-col">
-        <h2 className="text-base sm:text-lg md:text-xl desktop:text-2xl font-semibold tracking-tight line-clamp-1">
+      <div className="flex-1 w-full p-3.5 md:p-4 desktop:p-4 wide-desktop:p-5 flex flex-col">
+        <h2 className="text-base sm:text-lg md:text-xl wide-desktop:text-2xl font-semibold tracking-tight line-clamp-1">
           {project.title}
         </h2>
 
-        <p className="text-xs md:text-sm desktop:text-base text-foreground/70 mt-1 md:mt-1.5 desktop:mt-2 leading-relaxed line-clamp-2 md:line-clamp-3 desktop:line-clamp-3">
+        <p className="text-xs md:text-sm wide-desktop:text-[1.0625rem] text-foreground/70 mt-1 md:mt-1.5 desktop:mt-2 leading-relaxed line-clamp-2 md:line-clamp-3 desktop:line-clamp-3">
           {project.description}
         </p>
 
         <div className="mt-auto pt-2 desktop:pt-3">
-          <h3 className="text-xs sm:text-sm md:text-sm desktop:text-lg font-semibold border-b border-border pb-0.5 md:pb-1 desktop:pb-1 mb-1.5 md:mb-2 desktop:mb-3">
+          <h3 className="text-xs sm:text-sm md:text-sm desktop:text-base wide-desktop:text-lg font-semibold border-b border-border pb-0.5 md:pb-1 desktop:pb-1 mb-1.5 md:mb-2 desktop:mb-3">
             Tech Used
           </h3>
 
@@ -74,7 +74,7 @@ function ProjectShowcase({ project }: { project: Project }) {
                   >
                     <tech.icon
                       style={{ color: tech.color }}
-                      className="text-lg md:text-xl desktop:text-3xl"
+                      className="text-lg md:text-xl desktop:text-2xl wide-desktop:text-[1.625rem]"
                     />
                   </motion.div>
 
@@ -93,13 +93,13 @@ function ProjectShowcase({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="p-3.5 md:p-4 desktop:p-4 pt-0 mt-auto shrink-0">
+      <div className="p-3.5 md:p-4 desktop:p-4 wide-desktop:px-5 wide-desktop:pb-5 pt-0 mt-auto shrink-0">
         <Button 
           onClick={(e) => {
             e.stopPropagation();
             window.open(project.github || project.link, '_blank');
           }} 
-          className="w-full bg-secondary hover:bg-accent cursor-pointer border-2 border-border text-foreground dark:text-black font-semibold text-xs md:text-sm desktop:text-base py-1.5 md:py-2 desktop:py-3 rounded-xl flex items-center justify-center gap-2"
+          className="w-full bg-secondary hover:bg-accent cursor-pointer border-2 border-border text-foreground dark:text-black font-semibold text-xs md:text-sm py-1.5 md:py-2 wide-desktop:min-h-11 wide-desktop:text-base rounded-xl flex items-center justify-center gap-2"
         >
           <FaGithub className="text-xs md:text-sm desktop:text-lg" /> Repository
         </Button>

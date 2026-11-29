@@ -4,6 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant desktop (@media (width >= 1500px));
+@custom-variant wide-desktop (@media (width >= 1750px) and (height >= 800px));
 
 
 

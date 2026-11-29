@@ -38,15 +38,15 @@ async function RandomQuote() {
   return (
     <div className="w-full flex justify-center px-4">
       <div
-        className="max-w-3xl w-full p-4 flex flex-col gap-3
+        className="max-w-3xl w-full p-4 wide-desktop:p-7 flex flex-col gap-3 wide-desktop:gap-4
                    bg-card border-2 border-border rounded-2xl"
       >
-        <p className="text-sm md:text-lg italic text-foreground leading-relaxed">
+        <p className="text-sm md:text-lg wide-desktop:text-[1.375rem] italic text-foreground leading-relaxed">
           “{quote.content}”
         </p>
 
         <div className="flex flex-col items-end gap-1">
-          <span className="text-sm md:text-base text-foreground/70">
+          <span className="text-sm md:text-base wide-desktop:text-lg text-foreground/70">
             — {quote.author}
           </span>
           <span className="text-xs italic text-foreground/40">

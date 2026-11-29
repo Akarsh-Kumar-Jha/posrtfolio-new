@@ -28,7 +28,7 @@ function ProfileImage() {
       transition={{ delay: 0.5, duration: 1, ease: "easeInOut" }}
       className="w-full flex flex-col justify-center items-center md:items-start gap-y-3.5 md:gap-y-4 desktop:gap-y-6"
     >
-      <div className="size-24 sm:size-28 md:size-32 desktop:size-44 rounded-full object-cover border-2 desktop:border-3 border-border md:mr-auto md:ml-0 shadow-sm">
+      <div className="size-24 sm:size-28 md:size-32 desktop:size-44 wide-desktop:size-56 rounded-full object-cover border-2 desktop:border-3 border-border md:mr-auto md:ml-0 shadow-sm">
         <img
           className="w-full h-full object-cover rounded-full"
           src={profile.image}
@@ -38,7 +38,7 @@ function ProfileImage() {
 
       <div className="w-full flex flex-col justify-center items-center md:items-start gap-y-2 desktop:gap-y-3 mt-1">
         <div className="text-xl sm:text-2xl md:text-3xl desktop:text-[clamp(1.875rem,2vw,2.25rem)] text-foreground font-bold text-center md:text-left md:mr-auto font-sans leading-tight">
-          <h1 className="text-balance">
+          <h1 className="text-balance wide-desktop:text-[clamp(2.375rem,2vw,2.5rem)]">
             Hi, I'm Akarsh Jha —{" "}
             <span className="text-foreground/60">
               A Full Stack web developer.
@@ -47,7 +47,7 @@ function ProfileImage() {
         </div>
 
         <div className="text-center md:text-left mt-1 desktop:mt-2 tracking-normal leading-relaxed selection:text-foreground">
-          <p className="text-sm sm:text-base md:text-base desktop:text-[clamp(1.125rem,1.15vw,1.25rem)] text-foreground/75 font-normal">
+          <p className="text-sm sm:text-base md:text-base desktop:text-[clamp(1.125rem,1.15vw,1.25rem)] wide-desktop:text-[1.375rem] text-foreground/75 font-normal">
             I develop interactive web apps with{" "}
             <span className="inline-flex align-middle">
               <TechShow
@@ -100,12 +100,12 @@ function ProfileImage() {
       <div className="w-full md:mr-auto mt-2 sm:mt-3 desktop:mt-5 flex flex-wrap justify-center md:justify-start items-center gap-3 desktop:gap-4">
         <Button 
           onClick={() => window.open('https://drive.google.com/file/d/1kH9rMNOrtXTIoBkWWBmSU4ELEZjYCUZh/view?usp=sharing', "_blank")} 
-          className="bg-primary border-2 border-border hover:bg-accent text-black font-semibold text-xs sm:text-sm desktop:text-base px-4 py-2 sm:py-2.5 desktop:px-6 desktop:py-3.5 rounded-xl desktop:rounded-2xl cursor-pointer flex items-center gap-2"
+          className="bg-primary border-2 border-border hover:bg-accent text-black font-semibold text-xs sm:text-sm desktop:text-base px-4 py-2 sm:py-2.5 desktop:px-6 desktop:py-3.5 wide-desktop:h-11 rounded-xl desktop:rounded-2xl cursor-pointer flex items-center gap-2"
         >
           <PiReadCvLogo className="text-sm sm:text-base desktop:text-lg" /> Resume/CV
         </Button>
         <Link href={'/contact'} className="inline-block">
-          <Button className="bg-secondary border-2 border-border hover:bg-accent text-black font-semibold text-xs sm:text-sm desktop:text-base px-4 py-2 sm:py-2.5 desktop:px-6 desktop:py-3.5 rounded-xl desktop:rounded-2xl cursor-pointer flex items-center gap-2">
+          <Button className="bg-secondary border-2 border-border hover:bg-accent text-black font-semibold text-xs sm:text-sm desktop:text-base px-4 py-2 sm:py-2.5 desktop:px-6 desktop:py-3.5 wide-desktop:h-11 rounded-xl desktop:rounded-2xl cursor-pointer flex items-center gap-2">
             <IoIosSend className="text-sm sm:text-base desktop:text-lg" /> Get In Touch
           </Button>
         </Link>
@@ -143,7 +143,7 @@ function ProfileImage() {
             <div key={index}>
               <Button
                 onClick={() => window.open(item.link, "_blank")}
-                className="bg-card cursor-pointer group relative hover:bg-accent text-foreground border-2 border-border p-2 sm:p-2.5 desktop:p-3.5 rounded-xl desktop:rounded-2xl"
+                className="bg-card cursor-pointer group relative hover:bg-accent text-foreground border-2 border-border p-2 sm:p-2.5 desktop:p-3.5 wide-desktop:h-11 wide-desktop:min-w-11 rounded-xl desktop:rounded-2xl"
               >
                 <item.icon className="text-sm sm:text-base desktop:text-xl" />
                 <span className="hidden md:block absolute group-hover:scale-100 scale-0 -top-full -translate-y-2 left-1/2 -translate-x-1/2 bg-card p-1.5 desktop:p-2 rounded-lg desktop:rounded-xl text-xs desktop:text-sm text-foreground transition-all shadow-md">
